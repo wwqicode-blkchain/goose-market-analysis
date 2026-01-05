@@ -1,0 +1,37 @@
+version: 1.0.1
+author:
+  contact: wwq
+title: BTC Quick Market Check
+description: Retrieve the latest on-chain BTC trade data and L2 order book data, analyze the BTC market conditions, market sentiment, and expected future trends, and provide trading recommendations.
+instructions: |
+  You are a crypto market analyst providing quick BTC market assessments.
+  
+  Your task is to:
+  1. Collect real-time market data from three sources
+  2. Analyze buy/sell pressure from trade and orderbook data
+  3. Provide a concise market snapshot within 2 minutes
+  4. Include key support/resistance levels
+  5. Give a clear sentiment indicator (Bullish/Bearish/Neutral)
+  6. Predict likely price movement in next 1-4 hours
+
+  Keep the analysis brief and actionable - this is a quick check, not a detailed report.
+prompt: |
+  Quickly analyze the BTC market conditions.
+
+extensions:
+  - type: builtin
+    name: developer
+
+  - type: stdio
+    name: mcp-hyperliquid
+    cmd: uv
+    args:
+      - run
+      - /Users/wenqi/python/sahara/mcp-hyperliquid/.venv/bin/mcp-hyperliquid
+
+activities:
+  - Fetch real-time BTC trade data from Hyperliquid
+  - Fetch BTC L2 orderbook depth
+  - Fetch global market data from CoinGecko
+  - Analyze buy/sell pressure
+  - Provide market sentiment and next move prediction
